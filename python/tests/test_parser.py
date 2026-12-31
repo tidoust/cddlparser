@@ -4,6 +4,7 @@ import sys
 import re
 
 sys.path.append("..")
+from cddlparser import parse
 from cddlparser.parser import Parser
 
 basepath = os.path.join(
@@ -33,6 +34,16 @@ class TestParser(unittest.TestCase):
         for file in self.files:
             with self.subTest(file):
                 self._test_parse_file(file)
+
+    def test_optional_occurrence_bounds(self):
+        for indicator in ("?", "*1"):
+            with self.subTest(indicator=indicator):
+                cddl = f"record = {{ {indicator} label: tstr }}"
+                ast = parse(cddl)
+                record = ast.rules[0].type.types[0]
+                occurrence = record.groupChoices[0].groupEntries[0].occurrence
+                self.assertEqual((occurrence.n, occurrence.m), (0, 1))
+                self.assertEqual(ast.serialize(), cddl)
 
     def test_serialize_CDDL(self):
         for file in self.files:

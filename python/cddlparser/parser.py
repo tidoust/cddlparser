@@ -381,7 +381,7 @@ class Parser:
 
         # check for non-numbered occurrence indicator, e.g.
         # ```
-        #  * bedroom: size,
+        #  *1 bedroom: size,
         # ```
         # which is the same as:
         # ```
@@ -393,7 +393,7 @@ class Parser:
         # ```
         if self.curToken.type in {Tokens.QUEST, Tokens.ASTERISK, Tokens.PLUS}:
             n = 1 if self.curToken.type == Tokens.PLUS else 0
-            m = inf
+            m = 1 if self.curToken.type == Tokens.QUEST else inf
 
             # check if there is a max definition
             # (that max definition MUST be right after the asterisk, if there's a space, the number is an identifier, not a max definition!)
